@@ -5,7 +5,12 @@ import java.nio.file.Path;
 import java.util.*;
 
 public class LyzLog {
-
+    public static boolean isValidLevel(String level) {
+        return level.equals("INFO") ||
+                level.equals("WARN") ||
+                level.equals("ERROR") ||
+                level.equals("DEBUG") ;
+    }
     public static void main(String[] args) throws IOException {
 
         if(args.length == 0){
@@ -39,12 +44,7 @@ public class LyzLog {
             String time = parts[0].trim();
 
             String level = parts[1].trim();
-            if (!filter.isEmpty() &&
-                    !filter.equals("INFO") &&
-                    !filter.equals("WARN") &&
-                    !filter.equals("ERROR") &&
-                    !filter.equals("DEBUG")) {
-
+            if (!filter.isEmpty() && !isValidLevel(level)) {
                 System.out.println("Invalid filter: " + filter);
                 return;
             }
@@ -52,10 +52,10 @@ public class LyzLog {
             continue;
             }
 
-            if(!level.equals("INFO") &&  !level.equals("WARN") && !level.equals("ERROR") &&  !level.equals("DEBUG") && !level.equals("TRACE") && !level.equals("ALL")){
-                System.out.println("Invalid log level: " + level);
-                invalidLogs++;
-                continue;
+            if (!isValidLevel(level)) {
+            System.out.println("Invalid log level: " + level);
+            invalidLogs++;
+            continue;
             }
 
             String message = parts[2].trim();
