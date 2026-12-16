@@ -2,6 +2,5 @@
 10:31 | ERROR | Database connection failed
 10:32 | WARN | High memory usage
 10:33 | ERROR | Request timed out
-10:35 | CODE | lalala
-10:44 | WARN | life is great | alalala | lalalal
-10:45 | Bingo
+10:33 | ERROR | Request timed out
+dasdasd

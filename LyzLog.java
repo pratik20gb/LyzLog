@@ -9,10 +9,12 @@ public class LyzLog {
 
     public static void main(String[] args)  {
 
-        if(args.length == 0){
-            System.err.println("Usage: java LyzLog <log file>");
-            System.exit(1);
+        if (args.length == 0 || args.length > 2) {
+            System.err.println("Usage: java LyzLog <log file> [level]");
+            System.exit(2);
+            return;
         }
+
         String logFile = args[0];
         List<String> logs;
 
@@ -34,7 +36,7 @@ public class LyzLog {
 
         if(args.length > 1){
             try{
-                filter = LogLevel.valueOf(args[1].trim().toUpperCase());
+                filter = LogLevel.valueOf(args[1].trim().toUpperCase(Locale.ROOT));
             }catch (IllegalArgumentException e){
                 System.err.println("Invalid log level : " + args[1]);
                 System.exit(2);
@@ -42,58 +44,12 @@ public class LyzLog {
             }
         }
 
-        Map<LogLevel, Integer> levelCounts = new EnumMap<>(LogLevel.class);
+        LogAnalyzer analyzer = new LogAnalyzer(filter);
 
-        int invalidLogs = 0;
-        int matchedLogs = 0;
-
-
-
-        for (String log : logs) {
-
-            String[] parts = log.split("\\|",3);
-
-            // String[] parts = log.split(java.util.regex.Pattern.quote("|"));
-            if(parts.length !=3){
-                System.out.println("Skipping invalid log: " + log);
-                invalidLogs++;
-                continue;
-            }
-
-            String time = parts[0].trim();
-
-            String rawLevel = parts[1].trim();
-            LogLevel level ;
-            try{
-            level= LogLevel.valueOf(rawLevel);
-            }catch(IllegalArgumentException e){
-                invalidLogs++;
-                continue;
-            }
-
-            String message = parts[2].trim();
-
-            if(time.isBlank() || message.isBlank() ){
-                System.out.println("Skipping incomplete log: " + log);
-                invalidLogs++;
-                continue;
-            }
-            if(filter!=null && level !=filter){
-                continue;
-            }
-            levelCounts.put(level, levelCounts.getOrDefault(level, 0) + 1);
+        for(String log : logs){
+            analyzer.process(log);
         }
-        for(int count :levelCounts.values()){
-            matchedLogs += count;
-        }
-        System.out.println("\n=== LYZLOG REPORT ===");
-        System.out.println("Total logs: " + logs.size());
-        int validLogs = logs.size()-invalidLogs;
-        int filteredOutLogs = validLogs-matchedLogs;
-        System.out.println("Valid logs: " + validLogs);
-        System.out.println("Invalid logs: " + invalidLogs);
-        System.out.println("Matched logs: " +matchedLogs );
-        System.out.println("Filtered out logs: " + filteredOutLogs);
-        System.out.println(levelCounts);
+
+        LogReport.print(analyzer);
     }
 }
