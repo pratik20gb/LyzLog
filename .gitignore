@@ -1,0 +1,12 @@
+# Ignore files by default, but search directories for Java sources.
+*
+!*/
+!*.java
+!/README.md
+!/.gitignore
+
+# Skip IDE metadata and generated output entirely.
+.idea/
+out/
+build/
+target/
