@@ -1,68 +1,74 @@
-
-<div align="center">
-
 # LyzLog
 
-**Less noise. More signal.**
+LyzLog is a dependency-free Java CLI that counts log entries by severity and flags malformed lines. Filter by a single level to see how often it occurs while keeping the totals for the whole file.
 
-A lightweight Java CLI tool for analyzing application logs.
+## Quick start
 
-`Java` · `CLI` · `Log Analysis`
+Install JDK 11 or newer, then clone and compile the project.
 
-</div>
-
----
-
-### ✳ Overview
-
-LyzLog is a lightweight, dependency-free log analyzer built in Java. It helps turn raw application logs into readable, structured information.
-
-### ⚡ Features
-
-- **Log Parsing** — Extract timestamps, severity levels, and messages.
-- **Error Detection** — Identify errors and warnings in log files.
-- **Log Summary** — Get a quick breakdown of log activity.
-- **Lightweight** — Runs directly from the terminal.
-
-### ⌘ Getting Started
-
-Clone the repository:
-
-```bash
+```sh
 git clone https://github.com/pratik20gb/LyzLog.git
 cd LyzLog
+javac *.java
 ```
 
-Compile and run:
-
-```bash
-javac LyzLog.java
-java LyzLog
-```
-
-### ◈ Example
-
-**Input — `app.log`**
+Save the following example as `app.log` in the project directory. The last line shows how LyzLog handles incomplete entries.
 
 ```text
 2026-12-14 10:30:00 | INFO  | Server started
 2026-12-14 10:31:00 | WARN  | High memory usage
 2026-12-14 10:32:00 | ERROR | Connection failed
+Incomplete line
 ```
 
-**Log summary**
+Run the full report, then filter for errors.
+
+```sh
+java -cp . LyzLog app.log
+java -cp . LyzLog app.log error
+```
+
+The first command counts one entry each for `INFO`, `WARN`, and `ERROR`. The second prints this report.
 
 ```text
-Total Logs : 3
-INFO       : 1
-WARN       : 1
-ERROR      : 1
+=== LYZLOG REPORT ===
+Total logs: 4
+Valid logs: 3
+Invalid logs: 1
+Matched logs: 1
+Filtered out: 2
+{ERROR=1}
 ```
 
----
+The filter applies only to valid entries. Two valid lines have a different level, so they count as filtered out. The incomplete line counts as invalid in both reports.
 
-<div align="center">
+## Usage
+
+```text
+java -cp . LyzLog <log-file> [level]
+```
+
+- Supply a UTF-8 log file. Quote the path if it contains spaces.
+- Omit the level to count all valid entries. A level selects exact matches, so `warn` excludes errors.
+- The command-line filter accepts any letter case. Levels inside the file must be uppercase.
+
+## Log format
+
+Each line should contain `timestamp | LEVEL | message`.
+
+- Supported levels are `INFO`, `WARN`, `ERROR`, `DEBUG`, and `TRACE`.
+- LyzLog trims each field and splits only at the first two pipes. Messages can contain additional pipes.
+- The timestamp can be any nonblank text. LyzLog does not validate dates.
+- Blank lines, missing or empty fields, and unknown levels count as invalid.
+
+LyzLog reads the entire file into memory before processing it.
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Report printed, even if some lines were invalid |
+| 1 | File missing or unreadable |
+| 2 | Wrong number of arguments or unsupported level |
 
 Built by [Pratik Raj](https://pratikraj.website)
-
-</div>
