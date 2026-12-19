@@ -1,0 +1,25 @@
+09:00:01 | INFO | Application started successfully
+09:00:02 | INFO | HTTP server listening on port 8080
+09:00:03 | DEBUG | Loading application configuration
+09:00:04 | INFO | Database connection established
+09:00:05 | TRACE | Incoming request GET /api/users
+09:00:06 | INFO | User authentication successful
+09:00:07 | WARN | Memory usage exceeded 80 percent
+09:00:08 | ERROR | Database connection timeout
+09:00:09 | DEBUG | Retrying database connection
+09:00:10 | INFO | Database connection restored
+09:00:11 | WARN | Slow API response detected
+09:00:12 | ERROR | Payment service unavailable
+09:00:13 | TRACE | Request completed in 245ms
+09:00:14 | INFO | Cache refreshed successfully
+09:00:15 | ERROR | Connection failed | Retry required
+09:00:16 | WARN | Thread pool approaching capacity
+09:00:17 | DEBUG | Clearing expired sessions
+09:00:18 | INFO | Background task completed
+09:00:19 | ERROR | Failed to send notification
+09:00:20 | INFO | Application shutdown initiated
+Invalid log entry
+09:00:21 | UNKNOWN | Unsupported log level
+09:00:22 | ERROR |
+ | INFO | Missing timestamp
+09:00:23 | | Missing log level
