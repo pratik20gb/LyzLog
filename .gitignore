@@ -10,3 +10,8 @@
 out/
 build/
 target/
+*.class
+*.log
+!sample.log
+
+.vscode/
